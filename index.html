@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jessica Reyes Muro | Portafolio</title>
+<meta name="description" content="Estudiante de Ingeniería en Sistemas Computacionales en el Tecnológico de Veracruz. Inteligencia artificial y proyectos con agentes.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#071426;--luna:#ffe9a8;--espuma:#7fe3d4;--coral:#ff8fb1;--texto:#eaf2ff;--vidrio:rgba(16,38,66,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(#050b1a,#0a2342 60%,#0b3554) fixed;background-color:var(--noche);color:var(--texto);font:1.08rem/1.65 Outfit,system-ui,sans-serif;overflow-x:hidden}
+#cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1,h2,h3{line-height:1.1;font-weight:800}
+a{color:var(--espuma);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--luna);outline-offset:3px}
+.w{max-width:960px;margin:auto;padding:0 20px}
+nav.w{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;padding-top:22px}
+nav a{color:var(--texto);text-decoration:none}
+nav a:hover{color:var(--luna)}
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 180px}
+.luna{width:96px;height:96px;border-radius:50%;background:var(--luna);box-shadow:0 0 60px 14px rgba(255,233,168,.35);margin-bottom:32px}
+.saludo{font:700 2rem Caveat,cursive;color:var(--coral)}
+h1{font-size:clamp(2.8rem,8vw,5.4rem);letter-spacing:-.02em}
+.hero p.lema{margin-top:16px;max-width:44ch;font-size:1.2rem}
+.btn{margin-top:30px;background:var(--luna);color:var(--noche);padding:12px 26px;border-radius:40px;font-weight:600;text-decoration:none}
+.olas{position:absolute;left:50%;bottom:0;width:100vw;height:150px;transform:translateX(-50%);overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.olas svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:mar 14s linear infinite}
+.olas svg:nth-child(2){height:75%;animation-duration:9s;animation-direction:reverse}
+.olas svg:nth-child(3){height:52%;animation-duration:6s}
+@keyframes mar{to{transform:translateX(-50%)}}
+section{margin-top:64px;scroll-margin-top:24px}
+h2{font-size:clamp(2rem,5vw,2.7rem);margin-bottom:16px;color:var(--luna)}
+.intro{max-width:62ch}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.filtros button{font:inherit;cursor:pointer;background:var(--vidrio);border:1px solid var(--espuma);color:var(--texto);border-radius:40px;padding:5px 18px}
+.filtros button[aria-pressed=true]{background:var(--espuma);color:var(--noche);font-weight:600}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.p{display:flex;flex-direction:column;background:var(--vidrio);border:1px solid rgba(127,227,212,.25);border-radius:22px;padding:26px;transition:transform .25s,border-color .25s,opacity .25s}
+.p:hover{transform:translateY(-6px);border-color:var(--espuma)}
+.p.apagado{opacity:.28}
+.p h3{font-size:1.55rem;margin-bottom:12px;color:var(--coral)}
+.p>div{display:flex;flex-direction:column;gap:10px;flex:1}
+.tec{color:var(--luna);margin-top:auto;font-size:.98rem}
+.hab{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hab h3{font-size:1.2rem;color:var(--espuma);margin-bottom:6px}
+footer{text-align:center;margin-top:90px;padding:56px 0 80px}
+footer a{display:inline-block;font-size:clamp(1.05rem,4vw,1.4rem);overflow-wrap:anywhere}
+@media(max-width:720px){.lista,.hab{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<header>
+  <nav class="w" aria-label="Secciones">
+    <a href="#sobre">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#contacto">Contacto</a>
+  </nav>
+  <div class="w hero">
+    <div class="luna" aria-hidden="true"></div>
+    <p class="saludo">¡Hola! Soy</p>
+    <h1>Jessica Reyes Muro</h1>
+    <p class="lema">Estudiante de Ingeniería en Sistemas Computacionales en el Tecnológico de Veracruz. Creo cosas que ayudan a los demás.</p>
+    <a class="btn" href="#proyectos">Ver mis proyectos</a>
+    <div class="olas" aria-hidden="true"><svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path fill="rgba(47,128,170,.35)" d="M0 60 Q150 10 300 60 Q450 110 600 60 Q750 10 900 60 Q1050 110 1200 60 Q1350 10 1500 60 Q1650 110 1800 60 Q1950 10 2100 60 Q2250 110 2400 60 V150 H0Z"/></svg><svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path fill="rgba(52,170,180,.35)" d="M0 60 Q150 10 300 60 Q450 110 600 60 Q750 10 900 60 Q1050 110 1200 60 Q1350 10 1500 60 Q1650 110 1800 60 Q1950 10 2100 60 Q2250 110 2400 60 V150 H0Z"/></svg><svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path fill="rgba(127,227,212,.28)" d="M0 60 Q150 10 300 60 Q450 110 600 60 Q750 10 900 60 Q1050 110 1200 60 Q1350 10 1500 60 Q1650 110 1800 60 Q1950 10 2100 60 Q2250 110 2400 60 V150 H0Z"/></svg></div>
+  </div>
+</header>
+<main class="w">
+  <section id="sobre">
+    <h2>Sobre mí</h2>
+    <p class="intro">Me encanta la creatividad y desarrollar soluciones que hagan más fácil la vida de las personas. Me interesa la inteligencia artificial y ya tengo experiencia construyendo proyectos con agentes, sobre todo en Python.</p>
+  </section>
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <p>Elige una tecnología para ver dónde la he usado.</p>
+    <div class="filtros" role="group" aria-label="Filtrar por tecnología">
+      <button aria-pressed="true">Todos</button><button aria-pressed="false">Python</button><button aria-pressed="false">LangChain</button><button aria-pressed="false">FastAPI</button><button aria-pressed="false">Flutter</button>
+    </div>
+    <div class="lista">
+    <article class="p" data-t="Python LangChain FastAPI">
+      <h3>Jarocha AI</h3>
+      <div>
+        <p>Tutor para estudiantes de secundaria y bachillerato de Veracruz: pregunta antes de responder, para que aprendan en lugar de copiar, y da al docente un panel de avance del grupo.</p>
+        <p>Proyecto en equipo. Trabajé en el agente tutor, incluida la detección de intentos de copia.</p>
+        <p class="tec">Python, LangChain, FastAPI, React</p>
+        <a href="https://github.com/MiguelAguilarL/hackathon-techweek">Ver el código de Jarocha AI</a>
+      </div>
+    </article>
+    <article class="p" data-t="Python LangChain">
+      <h3>Agente tutor de POO</h3>
+      <div>
+        <p>Genera ejercicios de clases en Java con distintos niveles de ayuda (con modelo, con pistas o sin ayuda) y da retroalimentación sobre cómo explicas el código.</p>
+        <p class="tec">Python, LangChain, Groq</p>
+        <a href="https://github.com/Jessica-Reyes06/agente_poo">Ver el código del agente tutor</a>
+      </div>
+    </article>
+    <article class="p" data-t="Flutter">
+      <h3>AulaLibre</h3>
+      <div>
+        <p>App móvil para encontrar salones disponibles: muestra reportes sobre el clima, cuánta gente hay, comentarios y un mapa.</p>
+        <p>Proyecto en colaboración.</p>
+        <p class="tec">Flutter, Dart, Supabase</p>
+        <a href="https://github.com/Jessica-Reyes06/prueba1">Ver el código de AulaLibre</a>
+      </div>
+    </article>
+    <article class="p" data-t="">
+      <h3>Entrenamiento oral de POO</h3>
+      <div>
+        <p>Proyecto para practicar la explicación oral de conceptos de Programación Orientada a Objetos.</p>
+        <a href="https://github.com/MiguelAguilarL/entrenamiento-oral-poo">Ver el repositorio de entrenamiento oral</a>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="hab">
+      <div><h3>Lenguajes</h3><p>Python (mi principal) y JavaScript</p></div>
+      <div><h3>Frameworks y datos</h3><p>LangChain, LangGraph, FastAPI y SQLite3</p></div>
+      <div><h3>Herramientas</h3><p>GitHub Copilot, Cursor y Antigravity</p></div>
+    </div>
+  </section>
+</main>
+<footer id="contacto">
+  <div class="w">
+    <h2>Creemos algo juntos</h2>
+    <a href="mailto:jessicareyesmuro@gmail.com">jessicareyesmuro@gmail.com</a>
+    <p><a href="https://github.com/Jessica-Reyes06">GitHub: Jessica-Reyes06</a></p>
+  </div>
+</footer>
+<script>
+const c=document.getElementById('cielo'),x=c.getContext('2d');
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,estrellas,fugaces=[],espera=40;
+function medir(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+  estrellas=Array.from({length:Math.min(220,W*H/6000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,f:Math.random()*6}));}
+function pintar(t){x.clearRect(0,0,W,H);
+  for(const e of estrellas){x.globalAlpha=.55+.45*Math.sin(t/900+e.f);x.fillStyle='#fff';x.beginPath();x.arc(e.x,e.y,e.r,0,7);x.fill();}
+  if(!quieto&&--espera<0){fugaces.push({x:Math.random()*W*.8+W*.3,y:Math.random()*H*.35,v:1});espera=50+Math.random()*110;}
+  for(const f of fugaces){f.x-=9;f.y+=4.5;f.v-=.012;const g=x.createLinearGradient(f.x,f.y,f.x+130,f.y-65);
+    g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=Math.max(f.v,0);x.strokeStyle=g;x.lineWidth=2;
+    x.beginPath();x.moveTo(f.x,f.y);x.lineTo(f.x+130,f.y-65);x.stroke();}
+  fugaces=fugaces.filter(f=>f.v>0);x.globalAlpha=1;
+  if(!quieto)requestAnimationFrame(pintar);}
+addEventListener('resize',()=>{medir();if(quieto)pintar(0)});medir();pintar(0);
+const botones=document.querySelectorAll('.filtros button');
+botones.forEach(b=>b.addEventListener('click',()=>{
+  botones.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const t=b.textContent;
+  document.querySelectorAll('.p').forEach(p=>p.classList.toggle('apagado',t!=='Todos'&&!p.dataset.t.split(' ').includes(t)));
+}));
+</script>
+</body>
+</html>
